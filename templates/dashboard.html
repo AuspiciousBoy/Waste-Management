@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Ledger - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- DASHBOARD HEADER -->
+    <header class="navbar">
+        <a href="/dashboard" class="logo">
+            LEDGER <span>Citizen Portal</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/report">+ Report New Issue</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- DASHBOARD META SECTION -->
+        <div class="admin-header">
+            <div>
+                <h2>Your Filed Reports</h2>
+                <p style="font-family: var(--font-serif); font-style: italic; color: rgba(24, 36, 31, 0.6); margin-top: 5px;">
+                    Track and manage your submitted municipal complaints.
+                </p>
+            </div>
+            <div>
+                <a href="/report" class="btn primary">+ Report New Issue</a>
+            </div>
+        </div>
+
+        <!-- IF NO DATA -->
+        {% if complaints|length == 0 %}
+            <div class="empty-ledger">
+                <h3>Your ledger is empty</h3>
+                <p>You have not logged any municipal complaints yet.</p>
+                <a href="/report" class="btn secondary">+ Report First Issue</a>
+            </div>
+        {% else %}
+            <!-- IF DATA EXISTS -->
+            <div class="grid">
+                {% for c in complaints %}
+                <article class="card">
+                    <div class="card-meta">
+                        <span>Report #{% if c[0] < 10 %}0{% endif %}{{ c[0] }}</span>
+                        <span>•</span>
+                        <span>Location: {{ c[3] }}</span>
+                    </div>
+                    
+                    {% if c[4] %}
+                    <div class="card-img-wrapper">
+                        <img src="/static/uploads/{{ c[4] }}" alt="Field photograph for report #{{ c[0] }}">
+                    </div>
+                    {% endif %}
+                    
+                    <p class="card-desc">{{ c[2] }}</p>
+                    
+                    <div class="card-footer">
+                        <span style="font-family: var(--font-sans); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(24, 36, 31, 0.5);">
+                            Current Status:
+                        </span>
+                        <span class="status {{ c[5] }}">{{ c[5] }}</span>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

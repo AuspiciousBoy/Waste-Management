@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Issue - Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/dashboard" class="logo">
+            LEDGER <span>Citizen Portal</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/dashboard">Back to Ledger</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="form-container" style="max-width: 580px;">
+            <h2 class="form-title">Dispatch Report</h2>
+            <form method="POST" enctype="multipart/form-data">
+                
+                <div class="form-group">
+                    <label class="form-label" for="description">Issue Description</label>
+                    <textarea id="description" name="description" placeholder="Describe the municipal waste or environment issue in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="location">Physical Location</label>
+                    <input type="text" id="location" name="location" placeholder="e.g. Near Star Bazaar, Mira Road East" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Field Photograph</label>
+                    <div class="upload-slip" id="uploadSlip">
+                        <input type="file" id="imageInput" name="image" accept="image/*" required>
+                        <div class="upload-slip-text">
+                            <strong>Select Image File</strong>
+                            Click to browse local files or snap a photograph
+                        </div>
+                        <div class="preview-container" id="previewContainer">
+                            <img id="imagePreview" src="" alt="Selected image preview">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn primary">File Dispatch</button>
+                    <a href="/dashboard" class="form-link">Cancel and return to dashboard</a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- Script for interactive preview and layout handling -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

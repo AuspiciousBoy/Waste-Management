@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Portal - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            MIRA BHAYANDAR <span>Waste Portal</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="form-container">
+            <h2 class="form-title">Access Slip</h2>
+            <form method="POST">
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">Registrant Email</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. name@domain.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Security Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn primary">Enter Portal</button>
+                    <a href="/register" class="form-link">Need a new registration ticket? Sign up here</a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

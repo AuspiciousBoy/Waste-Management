@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mira Bhayandar Waste Management Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- EDITORIAL MASTHEAD -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            MIRA BHAYANDAR <span>Waste Portal</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/login">Access Portal</a>
+            <a href="/register">Register Ledger</a>
+        </nav>
+    </header>
+
+    <!-- NEWSPAPER FRONT-PAGE HERO -->
+    <main class="container">
+        <section class="hero">
+            <div class="hero-layout">
+                
+                <!-- Main Story Column -->
+                <div class="hero-content">
+                    <span class="hero-badge">Local Initiative</span>
+                    <h1>Keep our streets <em>pristine</em> & healthy.</h1>
+                    <p>
+                        A public dispatch system for citizens of Mira Bhayandar. Document waste issues, log field photographs, and trace resolution logs directly in our community ledger.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="/login" class="btn primary">Login to Ledger</a>
+                        <a href="/register" class="btn secondary">Register Account</a>
+                    </div>
+                </div>
+
+                <!-- Side Feature Block -->
+                <div class="hero-side-illustration">
+                    <div class="illustration-box" aria-hidden="true">
+                        ♻️
+                    </div>
+                    <p class="illustration-caption">
+                        Figure 1.0: The circular path of citizen-led municipal restoration.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
